@@ -1,0 +1,32 @@
+{
+  "common": {
+    "loading": "Cargando...",
+    "error": "Algo salió mal",
+    "retry": "Intentar de nuevo"
+  },
+  "nav": {
+    "home": "Inicio",
+    "products": "Productos",
+    "cart": "Carrito",
+    "login": "Iniciar sesión",
+    "register": "Registrarse"
+  },
+  "product": {
+    "addToCart": "Agregar al carrito",
+    "outOfStock": "Sin stock",
+    "price": "Precio"
+  },
+  "cart": {
+    "title": "Tu carrito",
+    "empty": "Tu carrito está vacío",
+    "checkout": "Ir al pago",
+    "total": "Total"
+  },
+  "auth": {
+    "login": "Iniciar sesión",
+    "register": "Crear cuenta",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "forgotPassword": "¿Olvidaste tu contraseña?"
+  }
+}
