@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import ProductGrid from "@/components/store/ProductGrid";
+import { mockProducts } from "@/lib/mock-products";
 import type { Product } from "@/types/database";
 
 export async function generateMetadata({
@@ -15,6 +16,8 @@ export async function generateMetadata({
 }
 
 async function getProducts(): Promise<Product[]> {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return mockProducts;
+
   try {
     const supabase = await createClient();
     const { data, error } = await supabase
@@ -26,8 +29,7 @@ async function getProducts(): Promise<Product[]> {
     if (error) throw error;
     return data ?? [];
   } catch {
-    // Supabase not configured yet — return empty array
-    return [];
+    return mockProducts;
   }
 }
 
