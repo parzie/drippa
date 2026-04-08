@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useEffect } from "react";
+import { useCart } from "@/store/cart";
 
 export default function Navbar() {
   const locale = useLocale();
@@ -95,6 +96,8 @@ function NavLink({ href, label }: { href: string; label: string }) {
 }
 
 function CartButton({ locale, cartLabel }: { locale: string; cartLabel: string }) {
+  const count = useCart((s) => s.count());
+
   return (
     <Link
       href={`/${locale}/cart`}
@@ -124,6 +127,25 @@ function CartButton({ locale, cartLabel }: { locale: string; cartLabel: string }
     >
       <CartIcon />
       {cartLabel.toUpperCase()}
+      {count > 0 && (
+        <span
+          style={{
+            fontFamily: "var(--font-dm-mono)",
+            fontSize: "0.6rem",
+            background: "#C9983A",
+            color: "#0C0C0C",
+            borderRadius: "50%",
+            width: "16px",
+            height: "16px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            marginLeft: "2px",
+          }}
+        >
+          {count}
+        </span>
+      )}
     </Link>
   );
 }
