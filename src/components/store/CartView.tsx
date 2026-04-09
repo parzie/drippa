@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useCart } from "@/store/cart";
+import { getLocaleConfig } from "@/lib/locale-config";
 
 interface CartViewProps {
   locale: string;
@@ -12,16 +13,10 @@ interface CartViewProps {
 export default function CartView({ locale }: CartViewProps) {
   const t = useTranslations("cart");
   const { items, increment, decrement, remove, count } = useCart();
-  const currency = locale === "es" ? "cop" : "usd";
-  const cartItems = items.filter((i) => i.currency === currency);
-
-  const formatPrice = (amount: number) =>
-    locale === "es"
-      ? new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(amount)
-      : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount);
-
+  const cfg = getLocaleConfig(locale);
+  const cartItems = items.filter((i) => i.currency === cfg.currency);
+  const { formatPrice, freeShippingThreshold } = cfg;
   const subtotal = cartItems.reduce((s, i) => s + i.price * i.quantity, 0);
-  const freeShippingThreshold = locale === "es" ? 200000 : 50;
   const qualifiesForFreeShipping = subtotal >= freeShippingThreshold;
 
   if (cartItems.length === 0) {

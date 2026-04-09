@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { getLocaleConfig } from "@/lib/locale-config";
 import { createClient } from "@/lib/supabase/server";
 import { mockProducts } from "@/lib/mock-products";
 import ProductImageGallery from "@/components/store/ProductImageGallery";
@@ -33,7 +34,8 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const product = await getProduct(slug);
   if (!product) return { title: "Not Found" };
-  return { title: locale === "es" ? product.name_es : product.name_en };
+  const cfg = getLocaleConfig(locale);
+  return { title: product[cfg.nameField] };
 }
 
 export default async function ProductDetailPage({
@@ -49,13 +51,10 @@ export default async function ProductDetailPage({
 
   if (!product) notFound();
 
-  const name = locale === "es" ? product.name_es : product.name_en;
-  const description = locale === "es" ? product.description_es : product.description_en;
-  const price = locale === "es" ? product.price_cop : product.price_usd;
-  const formattedPrice =
-    locale === "es"
-      ? new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(price)
-      : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(price);
+  const cfg = getLocaleConfig(locale);
+  const name = product[cfg.nameField];
+  const description = product[cfg.descriptionField];
+  const formattedPrice = cfg.formatPrice(product[cfg.priceField]);
 
   return (
     <div className="min-h-screen bg-ink">

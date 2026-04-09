@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ImageOff } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { getLocaleConfig } from "@/lib/locale-config";
 import type { Product } from "@/types/database";
 
 interface ProductCardProps {
@@ -14,14 +15,10 @@ interface ProductCardProps {
 
 export default function ProductCard({ product, locale, index = 0 }: ProductCardProps) {
   const t = useTranslations("product");
-  const name = locale === "es" ? product.name_es : product.name_en;
-  const price = locale === "es" ? product.price_cop : product.price_usd;
+  const cfg = getLocaleConfig(locale);
+  const name = product[cfg.nameField];
+  const formattedPrice = cfg.formatPrice(product[cfg.priceField]);
   const isFeatured = index === 0;
-
-  const formattedPrice =
-    locale === "es"
-      ? new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(price)
-      : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(price);
 
   return (
     <Link

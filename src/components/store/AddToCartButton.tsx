@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useCart } from "@/store/cart";
+import { getLocaleConfig } from "@/lib/locale-config";
 import type { Product } from "@/types/database";
 
 interface AddToCartButtonProps {
@@ -16,9 +17,10 @@ export default function AddToCartButton({ product, locale }: AddToCartButtonProp
   const [added, setAdded] = useState(false);
   const outOfStock = product.stock === 0;
 
-  const name = locale === "es" ? product.name_es : product.name_en;
-  const price = locale === "es" ? product.price_cop : product.price_usd;
-  const currency = locale === "es" ? "cop" : "usd";
+  const cfg = getLocaleConfig(locale);
+  const name = product[cfg.nameField];
+  const price = product[cfg.priceField];
+  const { currency } = cfg;
 
   function handleAdd() {
     if (outOfStock || added) return;

@@ -19,7 +19,7 @@ export default async function CartPage({
 }) {
   const { locale } = await params;
   return (
-    <div style={{ minHeight: "100vh", background: "#0C0C0C" }}>
+    <div className="min-h-screen bg-ink">
       <CartView locale={locale} />
     </div>
   );
