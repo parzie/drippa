@@ -7,112 +7,28 @@ interface ProductGridProps {
 }
 
 export default function ProductGrid({ products, locale }: ProductGridProps) {
-  if (products.length === 0) {
-    return <EmptyState />;
-  }
+  if (products.length === 0) return <EmptyState />;
 
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(3, 1fr)",
-        gridAutoRows: "340px",
-        gap: "1px",
-        background: "#0C0C0C",
-      }}
-      className="product-grid"
-    >
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-ink [grid-auto-rows:340px] sm:[grid-auto-rows:340px] [&>*:first-child]:[grid-row:span_2]">
       {products.map((product, index) => (
-        <ProductCard
-          key={product.id}
-          product={product}
-          locale={locale}
-          index={index}
-        />
+        <ProductCard key={product.id} product={product} locale={locale} index={index} />
       ))}
-
-      <style>{`
-        @media (max-width: 1024px) {
-          .product-grid {
-            grid-template-columns: repeat(2, 1fr) !important;
-          }
-        }
-        @media (max-width: 640px) {
-          .product-grid {
-            grid-template-columns: 1fr !important;
-            grid-auto-rows: 420px !important;
-          }
-        }
-        .product-card {
-          animation: fadeUp 0.6s ease both;
-        }
-        @keyframes fadeUp {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </div>
   );
 }
 
 function EmptyState() {
   return (
-    <div
-      style={{
-        minHeight: "60vh",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: "1.5rem",
-        padding: "4rem 2rem",
-      }}
-    >
-      <div
-        style={{
-          width: "1px",
-          height: "80px",
-          background: "linear-gradient(to bottom, transparent, #2A2A2A)",
-        }}
-      />
-      <p
-        style={{
-          fontFamily: "var(--font-cormorant)",
-          fontSize: "2.5rem",
-          fontWeight: 400,
-          fontStyle: "italic",
-          color: "#F5F0E8",
-          margin: 0,
-          textAlign: "center",
-        }}
-      >
+    <div className="min-h-[60vh] flex flex-col items-center justify-center gap-6 px-8 py-16">
+      <div className="w-px h-20 bg-gradient-to-b from-transparent to-ink-border" />
+      <p className="font-display text-[2.5rem] font-normal italic text-cream m-0 text-center">
         Collection coming soon
       </p>
-      <p
-        style={{
-          fontFamily: "var(--font-dm-mono)",
-          fontSize: "0.7rem",
-          letterSpacing: "0.2em",
-          textTransform: "uppercase",
-          color: "#A89F92",
-          margin: 0,
-        }}
-      >
+      <p className="font-mono text-[0.7rem] tracking-[0.2em] uppercase text-cream-muted m-0">
         Stay tuned
       </p>
-      <div
-        style={{
-          width: "1px",
-          height: "80px",
-          background: "linear-gradient(to top, transparent, #2A2A2A)",
-        }}
-      />
+      <div className="w-px h-20 bg-gradient-to-t from-transparent to-ink-border" />
     </div>
   );
 }

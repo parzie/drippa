@@ -9,21 +9,14 @@ interface CartViewProps {
 }
 
 export default function CartView({ locale }: CartViewProps) {
-  const { items, increment, decrement, remove, total, count } = useCart();
+  const { items, increment, decrement, remove, count } = useCart();
   const currency = locale === "es" ? "cop" : "usd";
   const cartItems = items.filter((i) => i.currency === currency);
 
   const formatPrice = (amount: number) =>
     locale === "es"
-      ? new Intl.NumberFormat("es-CO", {
-          style: "currency",
-          currency: "COP",
-          maximumFractionDigits: 0,
-        }).format(amount)
-      : new Intl.NumberFormat("en-US", {
-          style: "currency",
-          currency: "USD",
-        }).format(amount);
+      ? new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(amount)
+      : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount);
 
   const subtotal = cartItems.reduce((s, i) => s + i.price * i.quantity, 0);
   const freeShippingThreshold = locale === "es" ? 200000 : 50;
@@ -31,141 +24,88 @@ export default function CartView({ locale }: CartViewProps) {
 
   if (cartItems.length === 0) {
     return (
-      <div
-        style={{
-          minHeight: "70vh",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: "2rem",
-          padding: "4rem 2rem",
-          animation: "fadeUp 0.5s ease both",
-        }}
-      >
-        <div style={{ width: "1px", height: "60px", background: "linear-gradient(to bottom, transparent, #2A2A2A)" }} />
-        <p style={{ fontFamily: "var(--font-cormorant)", fontSize: "2rem", fontStyle: "italic", fontWeight: 400, color: "#F5F0E8", margin: 0, textAlign: "center" }}>
+      <div className="min-h-[70vh] flex flex-col items-center justify-center gap-8 px-8 py-16 animate-[fadeUp_0.5s_ease_both]">
+        <div className="w-px h-16 bg-gradient-to-b from-transparent to-ink-border" />
+        <p className="font-display text-[2rem] italic font-normal text-cream m-0 text-center">
           {locale === "es" ? "Tu selección está vacía" : "Your selection is empty"}
         </p>
         <Link
           href={`/${locale}/products`}
-          style={{
-            fontFamily: "var(--font-dm-mono)",
-            fontSize: "0.65rem",
-            letterSpacing: "0.25em",
-            textTransform: "uppercase",
-            color: "#C9983A",
-            textDecoration: "none",
-            borderBottom: "1px solid rgba(201,152,58,0.3)",
-            paddingBottom: "2px",
-            transition: "border-color 0.2s",
-          }}
+          className="font-mono text-[0.65rem] tracking-[0.25em] uppercase text-gold no-underline border-b border-gold/30 pb-0.5 transition-[border-color] duration-200 hover:border-gold"
         >
           {locale === "es" ? "Explorar colección" : "Browse collection"} →
         </Link>
-        <div style={{ width: "1px", height: "60px", background: "linear-gradient(to top, transparent, #2A2A2A)" }} />
-
-        <style>{`@keyframes fadeUp { from { opacity:0; transform:translateY(16px) } to { opacity:1; transform:translateY(0) } }`}</style>
+        <div className="w-px h-16 bg-gradient-to-t from-transparent to-ink-border" />
       </div>
     );
   }
 
   return (
-    <div
-      style={{
-        maxWidth: "960px",
-        margin: "0 auto",
-        padding: "3rem 2rem 6rem",
-        animation: "fadeUp 0.5s ease both",
-      }}
-    >
+    <div className="max-w-[960px] mx-auto px-8 pt-12 pb-24 animate-[fadeUp_0.5s_ease_both]">
       {/* Header */}
-      <div style={{ marginBottom: "3rem", borderBottom: "1px solid #1E1E1E", paddingBottom: "1.5rem" }}>
-        <p style={{ fontFamily: "var(--font-dm-mono)", fontSize: "0.62rem", letterSpacing: "0.25em", textTransform: "uppercase", color: "#C9983A", margin: "0 0 0.5rem" }}>
+      <div className="mb-12 border-b border-ink-raised pb-6">
+        <p className="font-mono text-[0.62rem] tracking-[0.25em] uppercase text-gold m-0 mb-2">
           — {locale === "es" ? "Tu selección" : "Your selection"}
         </p>
-        <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
-          <h1 style={{ fontFamily: "var(--font-cormorant)", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 400, fontStyle: "italic", color: "#F5F0E8", margin: 0 }}>
+        <div className="flex items-baseline justify-between">
+          <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-normal italic text-cream m-0">
             {locale === "es" ? "Carrito" : "Cart"}
           </h1>
-          <span style={{ fontFamily: "var(--font-dm-mono)", fontSize: "0.7rem", letterSpacing: "0.1em", color: "#A89F92" }}>
+          <span className="font-mono text-[0.7rem] tracking-[0.1em] text-cream-muted">
             {String(count()).padStart(2, "0")} {locale === "es" ? "piezas" : "pieces"}
           </span>
         </div>
       </div>
 
       {/* Items */}
-      <div style={{ display: "flex", flexDirection: "column" }}>
+      <div className="flex flex-col">
         {cartItems.map((item, index) => (
           <div
             key={item.id}
+            className="grid items-center gap-6 py-6 border-b border-ink-raised animate-[fadeUp_0.4s_ease_both]"
             style={{
-              display: "grid",
               gridTemplateColumns: "72px 1fr auto",
-              gap: "1.5rem",
-              alignItems: "center",
-              padding: "1.5rem 0",
-              borderBottom: "1px solid #1E1E1E",
-              animation: `fadeUp 0.4s ease ${index * 60}ms both`,
+              animationDelay: `${index * 60}ms`,
             }}
           >
             {/* Thumbnail */}
             <Link href={`/${locale}/products/${item.slug}`}>
-              <div style={{ position: "relative", width: "72px", aspectRatio: "3/4", overflow: "hidden", background: "#141414", flexShrink: 0 }}>
-                {item.image ? (
-                  <Image src={item.image} alt={item.name} fill sizes="72px" style={{ objectFit: "cover" }} />
-                ) : (
-                  <div style={{ position: "absolute", inset: 0, background: "#1E1E1E" }} />
-                )}
+              <div className="relative w-[72px] aspect-[3/4] overflow-hidden bg-ink-surface shrink-0">
+                {item.image
+                  ? <Image src={item.image} alt={item.name} fill sizes="72px" className="object-cover" />
+                  : <div className="absolute inset-0 bg-ink-raised" />
+                }
               </div>
             </Link>
 
             {/* Info */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-              <Link
-                href={`/${locale}/products/${item.slug}`}
-                style={{ textDecoration: "none" }}
-              >
-                <p style={{ fontFamily: "var(--font-cormorant)", fontSize: "1.3rem", fontWeight: 500, color: "#F5F0E8", margin: 0, lineHeight: 1.2 }}>
+            <div className="flex flex-col gap-3">
+              <Link href={`/${locale}/products/${item.slug}`} className="no-underline">
+                <p className="font-display text-[1.3rem] font-medium text-cream m-0 leading-[1.2]">
                   {item.name}
                 </p>
               </Link>
 
               {/* Quantity stepper */}
-              <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-                <button
-                  onClick={() => decrement(item.id)}
-                  style={{ fontFamily: "var(--font-dm-mono)", fontSize: "0.9rem", color: "#A89F92", background: "none", border: "none", cursor: "pointer", padding: "0 4px", lineHeight: 1, transition: "color 0.2s" }}
-                  onMouseEnter={e => (e.currentTarget.style.color = "#F5F0E8")}
-                  onMouseLeave={e => (e.currentTarget.style.color = "#A89F92")}
-                >
+              <div className="flex items-center gap-4">
+                <button onClick={() => decrement(item.id)} className="font-mono text-[0.9rem] text-cream-muted bg-transparent border-0 cursor-pointer px-1 leading-none transition-colors duration-200 hover:text-cream">
                   −
                 </button>
-                <span style={{ fontFamily: "var(--font-dm-mono)", fontSize: "0.75rem", letterSpacing: "0.1em", color: "#F5F0E8", minWidth: "1.5rem", textAlign: "center" }}>
+                <span className="font-mono text-[0.75rem] tracking-[0.1em] text-cream min-w-[1.5rem] text-center">
                   {String(item.quantity).padStart(2, "0")}
                 </span>
-                <button
-                  onClick={() => increment(item.id)}
-                  style={{ fontFamily: "var(--font-dm-mono)", fontSize: "0.9rem", color: "#A89F92", background: "none", border: "none", cursor: "pointer", padding: "0 4px", lineHeight: 1, transition: "color 0.2s" }}
-                  onMouseEnter={e => (e.currentTarget.style.color = "#F5F0E8")}
-                  onMouseLeave={e => (e.currentTarget.style.color = "#A89F92")}
-                >
+                <button onClick={() => increment(item.id)} className="font-mono text-[0.9rem] text-cream-muted bg-transparent border-0 cursor-pointer px-1 leading-none transition-colors duration-200 hover:text-cream">
                   +
                 </button>
-                <span style={{ width: "1px", height: "12px", background: "#2A2A2A", margin: "0 0.25rem" }} />
-                <button
-                  onClick={() => remove(item.id)}
-                  style={{ fontFamily: "var(--font-dm-mono)", fontSize: "0.58rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "#2A2A2A", background: "none", border: "none", cursor: "pointer", transition: "color 0.2s" }}
-                  onMouseEnter={e => (e.currentTarget.style.color = "#A89F92")}
-                  onMouseLeave={e => (e.currentTarget.style.color = "#2A2A2A")}
-                >
+                <span className="w-px h-3 bg-ink-border mx-1" />
+                <button onClick={() => remove(item.id)} className="font-mono text-[0.58rem] tracking-[0.15em] uppercase text-ink-border bg-transparent border-0 cursor-pointer transition-colors duration-200 hover:text-cream-muted">
                   {locale === "es" ? "Eliminar" : "Remove"}
                 </button>
               </div>
             </div>
 
             {/* Line total */}
-            <p style={{ fontFamily: "var(--font-dm-mono)", fontSize: "0.85rem", letterSpacing: "0.05em", color: "#F5F0E8", margin: 0, textAlign: "right", whiteSpace: "nowrap" }}>
+            <p className="font-mono text-[0.85rem] tracking-[0.05em] text-cream m-0 text-right whitespace-nowrap">
               {formatPrice(item.price * item.quantity)}
             </p>
           </div>
@@ -173,26 +113,26 @@ export default function CartView({ locale }: CartViewProps) {
       </div>
 
       {/* Summary */}
-      <div style={{ marginTop: "3rem", display: "flex", flexDirection: "column", gap: "0", maxWidth: "400px", marginLeft: "auto" }}>
+      <div className="mt-12 flex flex-col max-w-[400px] ml-auto">
         {/* Gold divider */}
-        <div style={{ height: "1px", background: "linear-gradient(to right, transparent, #C9983A, transparent)", marginBottom: "2rem" }} />
+        <div className="h-px mb-8 bg-gradient-to-r from-transparent via-gold to-transparent" />
 
         {/* Subtotal */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "0.75rem" }}>
-          <span style={{ fontFamily: "var(--font-dm-mono)", fontSize: "0.65rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "#A89F92" }}>
+        <div className="flex justify-between items-baseline mb-3">
+          <span className="font-mono text-[0.65rem] tracking-[0.2em] uppercase text-cream-muted">
             {locale === "es" ? "Subtotal" : "Subtotal"}
           </span>
-          <span style={{ fontFamily: "var(--font-dm-mono)", fontSize: "0.9rem", letterSpacing: "0.05em", color: "#F5F0E8" }}>
+          <span className="font-mono text-[0.9rem] tracking-[0.05em] text-cream">
             {formatPrice(subtotal)}
           </span>
         </div>
 
         {/* Shipping */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "2rem" }}>
-          <span style={{ fontFamily: "var(--font-dm-mono)", fontSize: "0.65rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "#A89F92" }}>
+        <div className="flex justify-between items-baseline mb-8">
+          <span className="font-mono text-[0.65rem] tracking-[0.2em] uppercase text-cream-muted">
             {locale === "es" ? "Envío" : "Shipping"}
           </span>
-          <span style={{ fontFamily: "var(--font-dm-mono)", fontSize: "0.75rem", letterSpacing: "0.05em", color: qualifiesForFreeShipping ? "#C9983A" : "#A89F92" }}>
+          <span className={`font-mono text-[0.75rem] tracking-[0.05em] ${qualifiesForFreeShipping ? "text-gold" : "text-cream-muted"}`}>
             {qualifiesForFreeShipping
               ? locale === "es" ? "Gratis" : "Free"
               : locale === "es"
@@ -204,22 +144,7 @@ export default function CartView({ locale }: CartViewProps) {
         {/* Checkout button */}
         <Link
           href={`/${locale}/checkout`}
-          style={{
-            display: "block",
-            width: "100%",
-            padding: "1rem",
-            fontFamily: "var(--font-dm-mono)",
-            fontSize: "0.72rem",
-            letterSpacing: "0.25em",
-            textTransform: "uppercase",
-            textAlign: "center",
-            textDecoration: "none",
-            background: "#F5F0E8",
-            color: "#0C0C0C",
-            transition: "background 0.3s ease, color 0.3s ease",
-          }}
-          onMouseEnter={e => { const el = e.currentTarget; el.style.background = "#C9983A"; el.style.color = "#0C0C0C"; }}
-          onMouseLeave={e => { const el = e.currentTarget; el.style.background = "#F5F0E8"; el.style.color = "#0C0C0C"; }}
+          className="block w-full py-4 font-mono text-[0.72rem] tracking-[0.25em] uppercase text-center no-underline bg-cream text-ink transition-colors duration-300 hover:bg-gold"
         >
           {locale === "es" ? "Proceder al pago" : "Proceed to checkout"} →
         </Link>
@@ -227,26 +152,11 @@ export default function CartView({ locale }: CartViewProps) {
         {/* Continue shopping */}
         <Link
           href={`/${locale}/products`}
-          style={{
-            display: "block",
-            textAlign: "center",
-            marginTop: "1rem",
-            fontFamily: "var(--font-dm-mono)",
-            fontSize: "0.6rem",
-            letterSpacing: "0.2em",
-            textTransform: "uppercase",
-            color: "#2A2A2A",
-            textDecoration: "none",
-            transition: "color 0.2s",
-          }}
-          onMouseEnter={e => (e.currentTarget.style.color = "#A89F92")}
-          onMouseLeave={e => (e.currentTarget.style.color = "#2A2A2A")}
+          className="block text-center mt-4 font-mono text-[0.6rem] tracking-[0.2em] uppercase text-ink-border no-underline transition-colors duration-200 hover:text-cream-muted"
         >
           ← {locale === "es" ? "Seguir comprando" : "Continue shopping"}
         </Link>
       </div>
-
-      <style>{`@keyframes fadeUp { from { opacity:0; transform:translateY(16px) } to { opacity:1; transform:translateY(0) } }`}</style>
     </div>
   );
 }

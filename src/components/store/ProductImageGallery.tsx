@@ -17,23 +17,18 @@ export default function ProductImageGallery({ images, name }: ProductImageGaller
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setMousePos({ x, y });
+    setMousePos({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+    });
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+    <div className="flex flex-col gap-3">
       {/* Main image */}
       <div
-        style={{
-          position: "relative",
-          width: "100%",
-          aspectRatio: "3/4",
-          overflow: "hidden",
-          background: "#141414",
-          cursor: zoomed ? "zoom-out" : "zoom-in",
-        }}
+        className="relative w-full aspect-[3/4] overflow-hidden bg-ink-surface"
+        style={{ cursor: zoomed ? "zoom-out" : "zoom-in" }}
         onMouseEnter={() => setZoomed(true)}
         onMouseLeave={() => setZoomed(false)}
         onMouseMove={handleMouseMove}
@@ -54,16 +49,7 @@ export default function ProductImageGallery({ images, name }: ProductImageGaller
             priority
           />
         ) : (
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#2A2A2A",
-            }}
-          >
+          <div className="absolute inset-0 flex items-center justify-center text-ink-border">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.75">
               <rect x="3" y="3" width="18" height="18" rx="2" />
               <circle cx="8.5" cy="8.5" r="1.5" />
@@ -72,21 +58,8 @@ export default function ProductImageGallery({ images, name }: ProductImageGaller
           </div>
         )}
 
-        {/* Image counter */}
         {hasImages && images.length > 1 && (
-          <div
-            style={{
-              position: "absolute",
-              bottom: "1rem",
-              right: "1rem",
-              fontFamily: "var(--font-dm-mono)",
-              fontSize: "0.6rem",
-              letterSpacing: "0.15em",
-              color: "#A89F92",
-              background: "rgba(12,12,12,0.7)",
-              padding: "0.25rem 0.5rem",
-            }}
-          >
+          <div className="absolute bottom-4 right-4 font-mono text-[0.6rem] tracking-[0.15em] text-cream-muted bg-ink/70 px-2 py-1">
             {String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
           </div>
         )}
@@ -94,36 +67,19 @@ export default function ProductImageGallery({ images, name }: ProductImageGaller
 
       {/* Thumbnails */}
       {hasImages && images.length > 1 && (
-        <div style={{ display: "flex", gap: "0.5rem" }}>
+        <div className="flex gap-2">
           {images.map((src, i) => (
             <button
               key={i}
               onClick={() => setActive(i)}
-              style={{
-                position: "relative",
-                width: "80px",
-                aspectRatio: "3/4",
-                flexShrink: 0,
-                overflow: "hidden",
-                background: "#141414",
-                border: "none",
-                padding: 0,
-                cursor: "pointer",
-                outline: active === i ? "1px solid #C9983A" : "1px solid transparent",
-                outlineOffset: "2px",
-                transition: "outline-color 0.2s ease",
-              }}
+              className={`relative w-20 aspect-[3/4] shrink-0 overflow-hidden bg-ink-surface border-0 p-0 cursor-pointer transition-[outline-color] duration-200 outline-offset-2 ${active === i ? "outline outline-1 outline-gold" : "outline outline-1 outline-transparent"}`}
             >
               <Image
                 src={src}
                 alt={`${name} thumbnail ${i + 1}`}
                 fill
                 sizes="80px"
-                style={{
-                  objectFit: "cover",
-                  opacity: active === i ? 1 : 0.5,
-                  transition: "opacity 0.2s ease",
-                }}
+                className={`object-cover transition-opacity duration-200 ${active === i ? "opacity-100" : "opacity-50"}`}
               />
             </button>
           ))}

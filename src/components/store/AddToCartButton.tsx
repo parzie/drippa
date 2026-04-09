@@ -20,14 +20,7 @@ export default function AddToCartButton({ product, locale }: AddToCartButtonProp
 
   function handleAdd() {
     if (outOfStock || added) return;
-    add({
-      id: product.id,
-      slug: product.slug,
-      name,
-      price,
-      currency,
-      image: product.images[0] ?? "",
-    });
+    add({ id: product.id, slug: product.slug, name, price, currency, image: product.images[0] ?? "" });
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   }
@@ -36,33 +29,16 @@ export default function AddToCartButton({ product, locale }: AddToCartButtonProp
     <button
       onClick={handleAdd}
       disabled={outOfStock}
-      style={{
-        width: "100%",
-        height: "52px",
-        fontFamily: "var(--font-dm-mono)",
-        fontSize: "0.72rem",
-        letterSpacing: "0.2em",
-        textTransform: "uppercase",
-        border: "none",
-        cursor: outOfStock ? "not-allowed" : "pointer",
-        transition: "background 0.3s ease, color 0.3s ease",
-        background: outOfStock
-          ? "#1E1E1E"
+      className={[
+        "w-full h-[52px] font-mono text-[0.72rem] tracking-[0.2em] uppercase border-none transition-colors duration-300",
+        outOfStock
+          ? "bg-ink-raised text-cream-muted cursor-not-allowed"
           : added
-          ? "#C9983A"
-          : "#F5F0E8",
-        color: outOfStock
-          ? "#A89F92"
-          : added
-          ? "#0C0C0C"
-          : "#0C0C0C",
-      }}
+          ? "bg-gold text-ink cursor-pointer"
+          : "bg-cream text-ink cursor-pointer hover:bg-gold",
+      ].join(" ")}
     >
-      {outOfStock
-        ? "— Sold Out"
-        : added
-        ? "✓ Added to Cart"
-        : "Add to Cart"}
+      {outOfStock ? "— Sold Out" : added ? "✓ Added to Cart" : "Add to Cart"}
     </button>
   );
 }
