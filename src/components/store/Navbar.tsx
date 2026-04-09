@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useEffect } from "react";
 import { useCart } from "@/store/cart";
+import { ShoppingBag } from "lucide-react";
 
 export default function Navbar() {
   const locale = useLocale();
@@ -63,7 +64,7 @@ function CartButton({ locale, cartLabel }: { locale: string; cartLabel: string }
       href={`/${locale}/cart`}
       className="flex items-center gap-2 font-mono text-[0.7rem] tracking-[0.1em] text-cream no-underline border border-ink-border px-[0.85rem] py-[0.4rem] transition-colors duration-200 hover:border-gold hover:text-gold"
     >
-      <CartIcon />
+      <ShoppingBag size={14} strokeWidth={1.5} />
       {cartLabel.toUpperCase()}
       {count > 0 && (
         <span className="font-mono text-[0.6rem] bg-gold text-ink rounded-full w-4 h-4 flex items-center justify-center ml-0.5">
@@ -74,15 +75,6 @@ function CartButton({ locale, cartLabel }: { locale: string; cartLabel: string }
   );
 }
 
-function CartIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-      <line x1="3" y1="6" x2="21" y2="6" />
-      <path d="M16 10a4 4 0 0 1-8 0" />
-    </svg>
-  );
-}
 
 function LangToggle({ locale }: { locale: string }) {
   const other = locale === "en" ? "es" : "en";

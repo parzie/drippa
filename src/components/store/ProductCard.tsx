@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ImageOff } from "lucide-react";
 import type { Product } from "@/types/database";
 
 interface ProductCardProps {
@@ -39,11 +40,7 @@ export default function ProductCard({ product, locale, index = 0 }: ProductCardP
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center bg-ink-surface group-hover:bg-ink-raised transition-colors duration-400">
-            <svg className="opacity-20" width={isFeatured ? 48 : 32} height={isFeatured ? 48 : 32} viewBox="0 0 24 24" fill="none" stroke="#F5F0E8" strokeWidth="0.75">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-              <circle cx="8.5" cy="8.5" r="1.5" />
-              <polyline points="21,15 16,10 5,21" />
-            </svg>
+            <ImageOff size={isFeatured ? 48 : 32} strokeWidth={0.75} className="opacity-20 text-cream" />
           </div>
         )}
 
