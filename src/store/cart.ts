@@ -64,6 +64,6 @@ export const useCart = create<CartStore>()(
 
       count: () => get().items.reduce((sum, i) => sum + i.quantity, 0),
     }),
-    { name: "drippa-cart" }
+    { name: "drippa-cart", skipHydration: true }
   )
 );

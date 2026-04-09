@@ -1,4 +1,5 @@
 import Navbar from "@/components/store/Navbar";
+import HydrateCart from "@/components/store/HydrateCart";
 
 export default function StoreLayout({
   children,
@@ -7,8 +8,9 @@ export default function StoreLayout({
 }) {
   return (
     <>
+      <HydrateCart />
       <Navbar />
-      <main style={{ flex: 1, paddingTop: "64px" }}>{children}</main>
+      <main className="flex-1 pt-16">{children}</main>
     </>
   );
 }
