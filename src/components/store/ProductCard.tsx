@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ImageOff } from "lucide-react";
+import { useTranslations } from "next-intl";
 import type { Product } from "@/types/database";
 
 interface ProductCardProps {
@@ -12,6 +13,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, locale, index = 0 }: ProductCardProps) {
+  const t = useTranslations("product");
   const name = locale === "es" ? product.name_es : product.name_en;
   const price = locale === "es" ? product.price_cop : product.price_usd;
   const isFeatured = index === 0;
@@ -50,14 +52,14 @@ export default function ProductCard({ product, locale, index = 0 }: ProductCardP
         {/* Out of stock badge */}
         {product.stock === 0 && (
           <div className="absolute top-4 right-4 font-mono text-[0.6rem] tracking-[0.2em] uppercase bg-ink/80 border border-ink-border text-cream-muted px-[0.6rem] py-[0.3rem]">
-            Sold Out
+            {t("soldOut")}
           </div>
         )}
 
         {/* Featured label */}
         {isFeatured && (
           <div className="absolute top-4 left-4 font-mono text-[0.6rem] tracking-[0.2em] uppercase text-gold opacity-70 group-hover:opacity-100 transition-opacity duration-300">
-            — Featured
+            — {t("featured")}
           </div>
         )}
 
@@ -74,7 +76,7 @@ export default function ProductCard({ product, locale, index = 0 }: ProductCardP
 
             {product.stock > 0 && product.stock <= 5 && (
               <span className="font-mono text-[0.6rem] tracking-[0.15em] uppercase text-gold">
-                {product.stock} left
+                {t("stockLeft", { count: product.stock })}
               </span>
             )}
           </div>

@@ -12,15 +12,33 @@
     "register": "Sign up"
   },
   "product": {
-    "addToCart": "Add to cart",
-    "outOfStock": "Out of stock",
-    "price": "Price"
+    "addToCart": "Add to Cart",
+    "added": "✓ Added to Cart",
+    "soldOut": "— Sold Out",
+    "price": "Price",
+    "collection": "Collection",
+    "featured": "Featured",
+    "stockLeft": "{count} left",
+    "freeShipping": "Free shipping on orders over $50 USD"
+  },
+  "collection": {
+    "comingSoon": "Collection coming soon",
+    "stayTuned": "Stay tuned",
+    "items": "{count} items"
   },
   "cart": {
-    "title": "Your Cart",
-    "empty": "Your cart is empty",
+    "title": "Cart",
+    "heading": "Your selection",
+    "empty": "Your selection is empty",
+    "browse": "Browse collection",
+    "pieces": "pieces",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "shippingFree": "Free",
+    "shippingFreeFrom": "Free over {threshold}",
     "checkout": "Proceed to checkout",
-    "total": "Total"
+    "continueShopping": "Continue shopping"
   },
   "auth": {
     "login": "Log in",

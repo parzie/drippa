@@ -13,14 +13,32 @@
   },
   "product": {
     "addToCart": "Agregar al carrito",
-    "outOfStock": "Sin stock",
-    "price": "Precio"
+    "added": "✓ Agregado al carrito",
+    "soldOut": "— Agotado",
+    "price": "Precio",
+    "collection": "Colección",
+    "featured": "Destacado",
+    "stockLeft": "{count} disponibles",
+    "freeShipping": "Envío gratuito en compras sobre $200.000 COP"
+  },
+  "collection": {
+    "comingSoon": "Colección próximamente",
+    "stayTuned": "Mantente al tanto",
+    "items": "{count} artículos"
   },
   "cart": {
-    "title": "Tu carrito",
-    "empty": "Tu carrito está vacío",
-    "checkout": "Ir al pago",
-    "total": "Total"
+    "title": "Carrito",
+    "heading": "Tu selección",
+    "empty": "Tu selección está vacía",
+    "browse": "Explorar colección",
+    "pieces": "piezas",
+    "remove": "Eliminar",
+    "subtotal": "Subtotal",
+    "shipping": "Envío",
+    "shippingFree": "Gratis",
+    "shippingFreeFrom": "Gratis desde {threshold}",
+    "checkout": "Proceder al pago",
+    "continueShopping": "Seguir comprando"
   },
   "auth": {
     "login": "Iniciar sesión",

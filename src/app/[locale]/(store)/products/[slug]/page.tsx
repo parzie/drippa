@@ -42,7 +42,7 @@ export default async function ProductDetailPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const [product] = await Promise.all([
+  const [product, t] = await Promise.all([
     getProduct(slug),
     getTranslations({ locale, namespace: "product" }),
   ]);
@@ -68,7 +68,7 @@ export default async function ProductDetailPage({
         {/* Right — product info */}
         <div className="flex flex-col gap-8 pt-4">
           <p className="font-mono text-[0.65rem] tracking-[0.2em] uppercase text-gold m-0">
-            — {locale === "es" ? "Colección" : "Collection"}
+            — {t("collection")}
           </p>
 
           <h1 className="font-display text-[clamp(2.2rem,4vw,3.5rem)] font-normal italic leading-[1.1] text-cream m-0 tracking-[-0.01em]">
@@ -81,7 +81,7 @@ export default async function ProductDetailPage({
             </span>
             {product.stock > 0 && product.stock <= 5 && (
               <span className="font-mono text-[0.62rem] tracking-[0.15em] uppercase text-gold">
-                {product.stock} {locale === "es" ? "disponibles" : "left"}
+                {t("stockLeft", { count: product.stock })}
               </span>
             )}
           </div>
@@ -98,9 +98,7 @@ export default async function ProductDetailPage({
 
           {product.stock > 0 && (
             <p className="font-mono text-[0.6rem] tracking-[0.15em] uppercase text-ink-border m-0 text-center">
-              {locale === "es"
-                ? "Envío gratuito en compras sobre $200.000 COP"
-                : "Free shipping on orders over $50 USD"}
+              {t("freeShipping")}
             </p>
           )}
         </div>

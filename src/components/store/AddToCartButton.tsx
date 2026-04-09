@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { useCart } from "@/store/cart";
 import type { Product } from "@/types/database";
 
@@ -10,6 +11,7 @@ interface AddToCartButtonProps {
 }
 
 export default function AddToCartButton({ product, locale }: AddToCartButtonProps) {
+  const t = useTranslations("product");
   const add = useCart((s) => s.add);
   const [added, setAdded] = useState(false);
   const outOfStock = product.stock === 0;
@@ -38,7 +40,7 @@ export default function AddToCartButton({ product, locale }: AddToCartButtonProp
           : "bg-cream text-ink cursor-pointer hover:bg-gold",
       ].join(" ")}
     >
-      {outOfStock ? "— Sold Out" : added ? "✓ Added to Cart" : "Add to Cart"}
+      {outOfStock ? t("soldOut") : added ? t("added") : t("addToCart")}
     </button>
   );
 }
