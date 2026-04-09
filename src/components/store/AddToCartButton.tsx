@@ -17,14 +17,17 @@ export default function AddToCartButton({ product, locale }: AddToCartButtonProp
   const [added, setAdded] = useState(false);
   const outOfStock = product.stock === 0;
 
-  const cfg = getLocaleConfig(locale);
-  const name = product[cfg.nameField];
-  const price = product[cfg.priceField];
-  const { currency } = cfg;
-
   function handleAdd() {
     if (outOfStock || added) return;
-    add({ id: product.id, slug: product.slug, name, price, currency, image: product.images[0] ?? "" });
+    const cfg = getLocaleConfig(locale);
+    add({
+      id: product.id,
+      slug: product.slug,
+      name: product[cfg.nameField],
+      price: product[cfg.priceField],
+      currency: cfg.currency,
+      image: product.images[0] ?? "",
+    });
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   }

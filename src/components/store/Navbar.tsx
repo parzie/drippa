@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useEffect } from "react";
 import { useCart } from "@/store/cart";
@@ -77,10 +78,12 @@ function CartButton({ locale, cartLabel }: { locale: string; cartLabel: string }
 
 
 function LangToggle({ locale }: { locale: string }) {
+  const pathname = usePathname();
   const other = locale === "en" ? "es" : "en";
+  const href = `/${other}${pathname.slice(`/${locale}`.length)}`;
   return (
     <Link
-      href={`/${other}/products`}
+      href={href}
       className="font-mono text-[0.65rem] tracking-[0.15em] text-cream-muted no-underline uppercase transition-colors duration-200 hover:text-gold"
     >
       {other}

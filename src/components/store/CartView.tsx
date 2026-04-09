@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useCart } from "@/store/cart";
-import { getLocaleConfig } from "@/lib/locale-config";
+import { getLocaleConfig, convertForDisplay } from "@/lib/locale-config";
 
 interface CartViewProps {
   locale: string;
@@ -14,12 +14,19 @@ export default function CartView({ locale }: CartViewProps) {
   const t = useTranslations("cart");
   const { items, increment, decrement, remove, count } = useCart();
   const cfg = getLocaleConfig(locale);
-  const cartItems = items.filter((i) => i.currency === cfg.currency);
   const { formatPrice, freeShippingThreshold } = cfg;
-  const subtotal = cartItems.reduce((s, i) => s + i.price * i.quantity, 0);
+
+  // Convert each item's stored price to the current locale's currency for display
+  const displayPrice = (amount: number, fromCurrency: typeof cfg.currency) =>
+    formatPrice(convertForDisplay(amount, fromCurrency, cfg.currency));
+
+  const subtotal = items.reduce(
+    (s, i) => s + convertForDisplay(i.price, i.currency, cfg.currency) * i.quantity,
+    0
+  );
   const qualifiesForFreeShipping = subtotal >= freeShippingThreshold;
 
-  if (cartItems.length === 0) {
+  if (items.length === 0) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center gap-8 px-8 py-16 animate-[fadeUp_0.5s_ease_both]">
         <div className="w-px h-16 bg-gradient-to-b from-transparent to-ink-border" />
@@ -56,7 +63,7 @@ export default function CartView({ locale }: CartViewProps) {
 
       {/* Items */}
       <div className="flex flex-col">
-        {cartItems.map((item, index) => (
+        {items.map((item, index) => (
           <div
             key={item.id}
             className="grid items-center gap-6 py-6 border-b border-ink-raised animate-[fadeUp_0.4s_ease_both]"
@@ -92,7 +99,7 @@ export default function CartView({ locale }: CartViewProps) {
             </div>
 
             <p className="font-mono text-[0.85rem] tracking-[0.05em] text-cream m-0 text-right whitespace-nowrap">
-              {formatPrice(item.price * item.quantity)}
+              {displayPrice(item.price * item.quantity, item.currency)}
             </p>
           </div>
         ))}

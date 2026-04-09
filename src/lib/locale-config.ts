@@ -1,10 +1,10 @@
-import type { PaymentCurrency, Product } from "@/types/database";
+import type { PaymentCurrency } from "@/types/database";
 
 type LocaleConfig = {
   currency: PaymentCurrency;
-  nameField: keyof Pick<Product, "name_en" | "name_es">;
-  descriptionField: keyof Pick<Product, "description_en" | "description_es">;
-  priceField: keyof Pick<Product, "price_usd" | "price_cop">;
+  nameField: "name_en" | "name_es";
+  descriptionField: "description_en" | "description_es";
+  priceField: "price_usd" | "price_cop";
   formatPrice: (amount: number) => string;
   freeShippingThreshold: number;
 };
@@ -37,4 +37,24 @@ const configs: Record<string, LocaleConfig> = {
 /** Returns locale-specific config. Falls back to "en" for unknown locales. */
 export function getLocaleConfig(locale: string): LocaleConfig {
   return configs[locale] ?? configs["en"];
+}
+
+// Fixed display-only exchange rates — replace with a live API in production
+const DISPLAY_RATES: Partial<Record<`${PaymentCurrency}->${PaymentCurrency}`, number>> = {
+  "usd->cop": 4100,
+  "cop->usd": 1 / 4100,
+};
+
+/**
+ * Converts an amount for display purposes only.
+ * The stored cart state is never modified.
+ */
+export function convertForDisplay(
+  amount: number,
+  from: PaymentCurrency,
+  to: PaymentCurrency
+): number {
+  if (from === to) return amount;
+  const rate = DISPLAY_RATES[`${from}->${to}`] ?? 1;
+  return amount * rate;
 }

@@ -1,12 +1,13 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { PaymentCurrency } from "@/types/database";
 
 export interface CartItem {
   id: string;
   slug: string;
   name: string;
   price: number;
-  currency: "usd" | "cop";
+  currency: PaymentCurrency;
   image: string;
   quantity: number;
 }
@@ -18,7 +19,6 @@ interface CartStore {
   increment: (id: string) => void;
   decrement: (id: string) => void;
   clear: () => void;
-  total: () => number;
   count: () => number;
 }
 
@@ -58,9 +58,6 @@ export const useCart = create<CartStore>()(
         })),
 
       clear: () => set({ items: [] }),
-
-      total: () =>
-        get().items.reduce((sum, i) => sum + i.price * i.quantity, 0),
 
       count: () => get().items.reduce((sum, i) => sum + i.quantity, 0),
     }),
