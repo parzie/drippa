@@ -15,12 +15,9 @@ export type PaymentProvider = 'stripe' | 'wompi'
 export interface Product {
   id: string
   slug: string
-  name_en: string
-  name_es: string
-  description_en: string | null
-  description_es: string | null
-  price_usd: number
-  price_cop: number
+  name: string
+  description: string | null
+  price: number
   images: string[]
   stock: number
   is_active: boolean

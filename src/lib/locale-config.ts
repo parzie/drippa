@@ -2,9 +2,6 @@ import type { PaymentCurrency } from "@/types/database";
 
 type LocaleConfig = {
   currency: PaymentCurrency;
-  nameField: "name_en" | "name_es";
-  descriptionField: "description_en" | "description_es";
-  priceField: "price_usd" | "price_cop";
   formatPrice: (amount: number) => string;
   freeShippingThreshold: number;
 };
@@ -12,18 +9,12 @@ type LocaleConfig = {
 const configs: Record<string, LocaleConfig> = {
   en: {
     currency: "usd",
-    nameField: "name_en",
-    descriptionField: "description_en",
-    priceField: "price_usd",
     formatPrice: (n) =>
       new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n),
     freeShippingThreshold: 50,
   },
   es: {
     currency: "cop",
-    nameField: "name_es",
-    descriptionField: "description_es",
-    priceField: "price_cop",
     formatPrice: (n) =>
       new Intl.NumberFormat("es-CO", {
         style: "currency",

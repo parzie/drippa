@@ -13,12 +13,9 @@ create extension if not exists "pgcrypto";
 create table if not exists products (
   id           uuid primary key default gen_random_uuid(),
   slug         text not null unique,
-  name_en      text not null,
-  name_es      text not null,
-  description_en text,
-  description_es text,
-  price_usd    numeric(10, 2) not null check (price_usd >= 0),
-  price_cop    numeric(14, 2) not null check (price_cop >= 0),
+  name         text not null,
+  description  text,
+  price        numeric(10, 2) not null check (price >= 0),
   images       text[] not null default '{}',
   stock        integer not null default 0 check (stock >= 0),
   is_active    boolean not null default true,
@@ -110,7 +107,22 @@ create policy "products_public_read"
 -- No anon/authenticated policies — orders are managed server-side only
 
 -- ============================================================
--- STORAGE BUCKET (run manually in Supabase dashboard or via API)
+-- STORAGE
 -- ============================================================
--- bucket: product-images (public)
--- Allowed MIME types: image/jpeg, image/png, image/webp
+-- Create bucket via dashboard: Storage → New bucket
+--   Name: product-images
+--   Public: true
+--   Allowed MIME types: image/jpeg, image/png, image/webp
+--   Max file size: 5MB
+--
+-- Then run these RLS policies:
+
+-- Public read (anyone can view product images)
+create policy "product_images_public_read"
+  on storage.objects for select
+  using (bucket_id = 'product-images');
+
+-- Service role write (only server-side admin uploads)
+create policy "product_images_service_write"
+  on storage.objects for insert
+  with check (bucket_id = 'product-images');

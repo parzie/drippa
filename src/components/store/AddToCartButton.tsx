@@ -3,15 +3,13 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useCart } from "@/store/cart";
-import { getLocaleConfig } from "@/lib/locale-config";
 import type { Product } from "@/types/database";
 
 interface AddToCartButtonProps {
   product: Product;
-  locale: string;
 }
 
-export default function AddToCartButton({ product, locale }: AddToCartButtonProps) {
+export default function AddToCartButton({ product }: AddToCartButtonProps) {
   const t = useTranslations("product");
   const add = useCart((s) => s.add);
   const [added, setAdded] = useState(false);
@@ -19,13 +17,12 @@ export default function AddToCartButton({ product, locale }: AddToCartButtonProp
 
   function handleAdd() {
     if (outOfStock || added) return;
-    const cfg = getLocaleConfig(locale);
     add({
       id: product.id,
       slug: product.slug,
-      name: product[cfg.nameField],
-      price: product[cfg.priceField],
-      currency: cfg.currency,
+      name: product.name,
+      price: product.price,
+      currency: "usd",
       image: product.images[0] ?? "",
     });
     setAdded(true);

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ImageOff } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { getLocaleConfig } from "@/lib/locale-config";
+import { getLocaleConfig, convertForDisplay } from "@/lib/locale-config";
 import type { Product } from "@/types/database";
 
 interface ProductCardProps {
@@ -16,8 +16,7 @@ interface ProductCardProps {
 export default function ProductCard({ product, locale, index = 0 }: ProductCardProps) {
   const t = useTranslations("product");
   const cfg = getLocaleConfig(locale);
-  const name = product[cfg.nameField];
-  const formattedPrice = cfg.formatPrice(product[cfg.priceField]);
+  const formattedPrice = cfg.formatPrice(convertForDisplay(product.price, "usd", cfg.currency));
   const isFeatured = index === 0;
 
   return (
@@ -31,7 +30,7 @@ export default function ProductCard({ product, locale, index = 0 }: ProductCardP
         {product.images.length > 0 ? (
           <Image
             src={product.images[0]}
-            alt={name}
+            alt={product.name}
             fill
             sizes={isFeatured ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 33vw"}
             className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-[1.04]"
@@ -63,7 +62,7 @@ export default function ProductCard({ product, locale, index = 0 }: ProductCardP
         {/* Product info */}
         <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-[6px] group-hover:translate-y-0 transition-transform duration-400">
           <p className={`font-display font-medium leading-[1.15] text-cream m-0 mb-[0.4rem] tracking-[0.01em] ${isFeatured ? "text-[2rem]" : "text-[1.4rem]"}`}>
-            {name}
+            {product.name}
           </p>
 
           <div className="flex items-center justify-between">

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { getLocaleConfig } from "@/lib/locale-config";
+import { getLocaleConfig, convertForDisplay } from "@/lib/locale-config";
+// Product stores price in USD; convertForDisplay handles locale presentation
 import { createClient } from "@/lib/supabase/server";
 import { mockProducts } from "@/lib/mock-products";
 import ProductImageGallery from "@/components/store/ProductImageGallery";
@@ -31,11 +32,10 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { locale, slug } = await params;
+  const { slug } = await params;
   const product = await getProduct(slug);
   if (!product) return { title: "Not Found" };
-  const cfg = getLocaleConfig(locale);
-  return { title: product[cfg.nameField] };
+  return { title: product.name };
 }
 
 export default async function ProductDetailPage({
@@ -52,16 +52,14 @@ export default async function ProductDetailPage({
   if (!product) notFound();
 
   const cfg = getLocaleConfig(locale);
-  const name = product[cfg.nameField];
-  const description = product[cfg.descriptionField];
-  const formattedPrice = cfg.formatPrice(product[cfg.priceField]);
+  const formattedPrice = cfg.formatPrice(convertForDisplay(product.price, "usd", cfg.currency));
 
   return (
     <div className="min-h-screen bg-ink">
       <div className="max-w-[1400px] mx-auto p-8 grid gap-16 items-start md:grid-cols-[55fr_45fr] grid-cols-1">
         {/* Left — image gallery (sticky on desktop) */}
         <div className="md:sticky md:top-[84px]">
-          <ProductImageGallery images={product.images} name={name} />
+          <ProductImageGallery images={product.images} name={product.name} />
         </div>
 
         {/* Right — product info */}
@@ -71,7 +69,7 @@ export default async function ProductDetailPage({
           </p>
 
           <h1 className="font-display text-[clamp(2.2rem,4vw,3.5rem)] font-normal italic leading-[1.1] text-cream m-0 tracking-[-0.01em]">
-            {name}
+            {product.name}
           </h1>
 
           <div className="flex items-baseline gap-4">
@@ -87,13 +85,13 @@ export default async function ProductDetailPage({
 
           <div className="h-px bg-ink-raised" />
 
-          {description && (
+          {product.description && (
             <p className="font-sans text-[0.9rem] leading-[1.75] text-cream-muted m-0 font-light">
-              {description}
+              {product.description}
             </p>
           )}
 
-          <AddToCartButton product={product} locale={locale} />
+          <AddToCartButton product={product} />
 
           {product.stock > 0 && (
             <p className="font-mono text-[0.6rem] tracking-[0.15em] uppercase text-ink-border m-0 text-center">
