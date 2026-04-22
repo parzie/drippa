@@ -43,8 +43,19 @@
   "auth": {
     "login": "Log in",
     "register": "Create account",
+    "logout": "Log out",
     "email": "Email",
     "password": "Password",
-    "forgotPassword": "Forgot password?"
+    "confirmPassword": "Confirm password",
+    "forgotPassword": "Forgot password?",
+    "sendResetLink": "Send reset link",
+    "resetLinkSent": "Check your email for the reset link.",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "errorInvalidCredentials": "Invalid email or password.",
+    "errorEmailInUse": "An account with this email already exists.",
+    "errorPasswordMismatch": "Passwords do not match.",
+    "errorGeneric": "Something went wrong. Please try again.",
+    "checkEmail": "Check your email to confirm your account before logging in."
   }
 }

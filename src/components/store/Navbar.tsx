@@ -5,11 +5,17 @@ import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useEffect } from "react";
 import { useCart } from "@/store/cart";
+import { logout } from "@/app/actions/auth";
 import { ShoppingBag } from "lucide-react";
 
-export default function Navbar() {
+interface NavbarProps {
+  userEmail?: string | null;
+}
+
+export default function Navbar({ userEmail }: NavbarProps) {
   const locale = useLocale();
   const t = useTranslations("nav");
+  const tAuth = useTranslations("auth");
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -37,7 +43,20 @@ export default function Navbar() {
 
         <div className="flex items-center gap-10">
           <NavLink href={`/${locale}/products`} label={t("products")} />
-          <NavLink href={`/${locale}/auth/login`} label={t("login")} />
+
+          {userEmail ? (
+            <form action={logout.bind(null, locale)}>
+              <button
+                type="submit"
+                className="font-sans text-[0.8rem] tracking-[0.15em] uppercase text-cream-muted bg-transparent border-0 cursor-pointer transition-colors duration-200 hover:text-cream p-0"
+              >
+                {tAuth("logout")}
+              </button>
+            </form>
+          ) : (
+            <NavLink href={`/${locale}/auth/login`} label={t("login")} />
+          )}
+
           <CartButton locale={locale} cartLabel={t("cart")} />
           <LangToggle locale={locale} />
         </div>
@@ -75,7 +94,6 @@ function CartButton({ locale, cartLabel }: { locale: string; cartLabel: string }
     </Link>
   );
 }
-
 
 function LangToggle({ locale }: { locale: string }) {
   const pathname = usePathname();
