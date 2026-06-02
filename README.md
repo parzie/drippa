@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Drippa
 
-## Getting Started
+Fashion e-commerce store, built to later evolve into a social platform for sharing outfits.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+| Layer | Tech |
+|---|---|
+| Framework | Next.js 16 (App Router, TypeScript) |
+| Styling | Tailwind CSS v4 |
+| Database / Auth | Supabase |
+| Payments | Stripe (USD) · Wompi (COP) |
+| State | Zustand |
+| i18n | next-intl (EN / ES) |
+| Hosting | Vercel |
+
+## Project structure
+
+```
+src/
+  app/
+    [locale]/
+      (store)/        # Product listing, cart, checkout
+      (admin)/        # Product and order management
+      (auth)/         # Login, register, forgot password
+    actions/          # Server actions (auth, checkout)
+  components/
+    store/            # Navbar, ProductCard, CartView, …
+    auth/             # AuthForm
+    ui/               # Shared primitives
+  lib/
+    supabase/         # Client, server, storage helpers
+    stripe/           # Payment intent helpers (planned)
+    wompi/            # COP payment helpers (planned)
+  i18n/
+    messages/         # en.json, es.json
+  store/              # Zustand cart store
+  types/              # database.ts and shared types
+supabase/
+  schema.sql          # Database schema
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env.local` file:
 
-## Learn More
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+```
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Locales
 
-## Deploy on Vercel
+Routes are prefixed with the locale: `/en/products`, `/es/products`.  
+Supported: `en` (default) and `es`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Roadmap
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [x] Product catalog
+- [x] Cart (Zustand, currency-aware display)
+- [x] Auth (login / register / forgot password)
+- [ ] Checkout — Stripe (USD) + Wompi (COP)
+- [ ] Admin panel — product and order management
+- [ ] Social features — outfit sharing, follows, likes
