@@ -45,14 +45,19 @@ export default function Navbar({ userEmail }: NavbarProps) {
           <NavLink href={`/${locale}/products`} label={t("products")} />
 
           {userEmail ? (
-            <form action={logout.bind(null, locale)}>
-              <button
-                type="submit"
-                className="font-sans text-[0.8rem] tracking-[0.15em] uppercase text-cream-muted bg-transparent border-0 cursor-pointer transition-colors duration-200 hover:text-cream p-0"
-              >
-                {tAuth("logout")}
-              </button>
-            </form>
+            <div className="flex items-center gap-6">
+              <span className="font-mono text-[0.62rem] tracking-[0.1em] text-cream-muted max-w-[160px] truncate hidden sm:block">
+                {userEmail}
+              </span>
+              <form action={logout.bind(null, locale)}>
+                <button
+                  type="submit"
+                  className="font-sans text-[0.8rem] tracking-[0.15em] uppercase text-cream-muted bg-transparent border-0 cursor-pointer transition-colors duration-200 hover:text-cream p-0"
+                >
+                  {tAuth("logout")}
+                </button>
+              </form>
+            </div>
           ) : (
             <NavLink href={`/${locale}/auth/login`} label={t("login")} />
           )}

@@ -107,6 +107,53 @@ create policy "products_public_read"
 -- No anon/authenticated policies — orders are managed server-side only
 
 -- ============================================================
+-- PROFILES
+-- ============================================================
+
+create table if not exists profiles (
+  id          uuid primary key references auth.users(id) on delete cascade,
+  email       text not null,
+  full_name   text,
+  avatar_url  text,
+  locale      text not null default 'en',
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+
+create trigger profiles_updated_at
+  before update on profiles
+  for each row execute function set_updated_at();
+
+alter table profiles enable row level security;
+
+-- Users can read and update only their own profile
+create policy "profiles_select_own"
+  on profiles for select
+  using (auth.uid() = id);
+
+create policy "profiles_update_own"
+  on profiles for update
+  using (auth.uid() = id);
+
+-- Auto-create profile on signup
+create or replace function handle_new_user()
+returns trigger language plpgsql security definer as $$
+begin
+  insert into public.profiles (id, email, locale)
+  values (
+    new.id,
+    new.email,
+    coalesce(new.raw_user_meta_data->>'locale', 'en')
+  );
+  return new;
+end;
+$$;
+
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function handle_new_user();
+
+-- ============================================================
 -- STORAGE
 -- ============================================================
 -- Create bucket via dashboard: Storage → New bucket

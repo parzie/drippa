@@ -12,6 +12,16 @@ export type OrderStatus =
 export type PaymentCurrency = 'usd' | 'cop'
 export type PaymentProvider = 'stripe' | 'wompi'
 
+export interface Profile {
+  id: string
+  email: string
+  full_name: string | null
+  avatar_url: string | null
+  locale: string
+  created_at: string
+  updated_at: string
+}
+
 export interface Product {
   id: string
   slug: string
